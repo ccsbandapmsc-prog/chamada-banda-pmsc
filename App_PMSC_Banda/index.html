@@ -154,333 +154,274 @@
       <!-- CARD DE CONFIGURAÇÃO DO EXPEDIENTE -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <button onclick="toggleExpedienteCard()" class="w-full px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-left">
-          <div class="flex items-center gap-2">
-            <i class="fa-solid fa-clock text-blue-900"></i>
-            <div>
-              <h2 class="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-wide">Dados do Expediente / Ensaio</h2>
-              <p id="expediente-summary-text" class="text-[11px] text-slate-500 font-medium">Início: 07:30 • Fim: 13:30 • Resp: Não informado</p>
-            </div>
+          <div>
+            <h2 class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-calendar-day text-amber-600"></i>
+              <span>Dados do Expediente / Evento</span>
+            </h2>
+            <p id="expediente-summary-text" class="text-[11px] text-slate-500 mt-0.5 font-medium">
+              Início: 07:30 • Fim: 13:30 • Resp: Não informado
+            </p>
           </div>
-          <span class="text-xs font-semibold text-blue-800 bg-blue-100 px-2.5 py-1 rounded-lg flex items-center gap-1">
-            <span id="expediente-toggle-label">Editar</span>
-            <i id="expediente-chevron" class="fa-solid fa-chevron-down transition-transform"></i>
+          <span class="flex items-center gap-1.5 text-xs font-bold text-blue-900">
+            <span id="expediente-toggle-label">Ocultar</span>
+            <i id="expediente-chevron" class="fa-solid fa-chevron-down transition-transform duration-200" style="transform: rotate(180deg);"></i>
           </span>
         </button>
 
-        <div id="expediente-form-body" class="p-4 space-y-3 bg-white">
+        <div id="expediente-form-body" class="p-4 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- Responsável pela Chamada -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">
-                <i class="fa-solid fa-user-shield text-amber-600 mr-1"></i>Responsável pela Chamada *
-              </label>
-              <input type="text" id="cfg-responsavel" placeholder="Ex: Subten PM Jonatas"
-                oninput="saveExpedienteConfig()"
-                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-blue-900" />
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Responsável pela Chamada</label>
+              <input type="text" id="cfg-responsavel" oninput="saveExpedienteConfig()" placeholder="Ex: ST PM Almeida / 1º Sgt Mendes"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900" />
             </div>
-
-            <!-- Local / Evento -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">
-                <i class="fa-solid fa-location-dot text-amber-600 mr-1"></i>Local / Evento
-              </label>
-              <input type="text" id="cfg-evento" placeholder="Ex: Sede da Banda / Ensaio Geral"
-                oninput="saveExpedienteConfig()"
-                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-blue-900" />
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Local / Evento</label>
+              <input type="text" id="cfg-evento" oninput="saveExpedienteConfig()" placeholder="Ex: Sede da Banda / Ensaio Geral"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900" />
             </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <!-- Data -->
-            <div class="col-span-2 sm:col-span-1">
-              <label class="block text-xs font-bold text-slate-700 mb-1">Data</label>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Data</label>
               <input type="date" id="cfg-data" onchange="saveExpedienteConfig()"
-                class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-900" />
+                class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-900" />
             </div>
-
-            <!-- Início do Expediente -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Início Expediente</label>
-              <input type="time" id="cfg-inicio" value="07:30" onchange="saveExpedienteConfig()"
-                class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-mono font-bold text-blue-950 focus:outline-none focus:ring-2 focus:ring-blue-900" />
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Início</label>
+              <input type="time" id="cfg-inicio" onchange="saveExpedienteConfig()"
+                class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs sm:text-sm font-mono font-bold text-blue-950 focus:outline-none focus:ring-2 focus:ring-blue-900" />
             </div>
-
-            <!-- Fim do Expediente -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Fim Expediente</label>
-              <input type="time" id="cfg-fim" value="13:30" onchange="saveExpedienteConfig()"
-                class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-mono font-bold text-blue-950 focus:outline-none focus:ring-2 focus:ring-blue-900" />
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Fim</label>
+              <input type="time" id="cfg-fim" onchange="saveExpedienteConfig()"
+                class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs sm:text-sm font-mono font-bold text-blue-950 focus:outline-none focus:ring-2 focus:ring-blue-900" />
             </div>
-
-            <!-- Tolerância -->
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Tolerância (min)</label>
-              <input type="number" id="cfg-tolerancia" value="0" min="0" max="120" onchange="saveExpedienteConfig()"
-                class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-900" />
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Tolerância (min)</label>
+              <input type="number" min="0" max="60" id="cfg-tolerancia" oninput="saveExpedienteConfig()"
+                class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs sm:text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-900" />
             </div>
           </div>
         </div>
       </div>
 
-      <!-- RESUMO RÁPIDO (CONTADORES) -->
+      <!-- CARDS DE RESUMO RÁPIDO -->
       <div class="grid grid-cols-4 gap-2">
-        <button onclick="setFilter('todos')" class="bg-white rounded-xl p-2.5 border border-slate-200 shadow-2xs text-center hover:border-blue-800 transition">
-          <span class="block text-lg sm:text-xl font-extrabold text-slate-800" id="stat-total">0</span>
-          <span class="block text-[10px] sm:text-xs font-semibold text-slate-500 uppercase">Efetivo</span>
-        </button>
-        <button onclick="setFilter('no_horario')" class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-200 shadow-2xs text-center hover:border-emerald-500 transition">
-          <span class="block text-lg sm:text-xl font-extrabold text-emerald-700" id="stat-pontual">0</span>
-          <span class="block text-[10px] sm:text-xs font-semibold text-emerald-700 uppercase">No Horário</span>
-        </button>
-        <button onclick="setFilter('atrasado')" class="bg-amber-50 rounded-xl p-2.5 border border-amber-300 shadow-2xs text-center hover:border-amber-500 transition">
-          <span class="block text-lg sm:text-xl font-extrabold text-amber-700" id="stat-atrasado">0</span>
-          <span class="block text-[10px] sm:text-xs font-semibold text-amber-700 uppercase">Atrasados</span>
-        </button>
-        <button onclick="setFilter('pendente_falta')" class="bg-rose-50 rounded-xl p-2.5 border border-rose-200 shadow-2xs text-center hover:border-rose-500 transition">
-          <span class="block text-lg sm:text-xl font-extrabold text-rose-700" id="stat-ausente">0</span>
-          <span class="block text-[10px] sm:text-xs font-semibold text-rose-700 uppercase">Pend/Falta</span>
-        </button>
+        <div class="bg-white rounded-2xl p-2.5 text-center border border-slate-200 shadow-2xs">
+          <span id="stat-total" class="block text-lg sm:text-xl font-extrabold text-slate-900">0</span>
+          <span class="text-[10px] font-bold uppercase text-slate-500">Efetivo</span>
+        </div>
+        <div class="bg-emerald-50 rounded-2xl p-2.5 text-center border border-emerald-200 shadow-2xs">
+          <span id="stat-pontual" class="block text-lg sm:text-xl font-extrabold text-emerald-700">0</span>
+          <span class="text-[10px] font-bold uppercase text-emerald-700">No Horário</span>
+        </div>
+        <div class="bg-amber-50 rounded-2xl p-2.5 text-center border border-amber-200 shadow-2xs">
+          <span id="stat-atrasado" class="block text-lg sm:text-xl font-extrabold text-amber-700">0</span>
+          <span class="text-[10px] font-bold uppercase text-amber-700">Atrasados</span>
+        </div>
+        <div class="bg-rose-50 rounded-2xl p-2.5 text-center border border-rose-200 shadow-2xs">
+          <span id="stat-ausente" class="block text-lg sm:text-xl font-extrabold text-rose-700">0</span>
+          <span class="text-[10px] font-bold uppercase text-rose-700">Pend./Aus.</span>
+        </div>
       </div>
 
-      <!-- BARRA DE BUSCA, ORDENAÇÃO E FILTROS -->
+      <!-- BUSCA, ORDENAÇÃO E FILTROS -->
       <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2.5">
         <div class="flex gap-2">
           <div class="relative flex-1">
-            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input type="text" id="search-input" placeholder="Buscar por nome, matrícula ou naipe..."
-              oninput="renderChamadaList()"
-              class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900" />
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="search-input" oninput="renderChamadaList()" placeholder="Buscar por nome, matrícula ou instrumento..."
+              class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-900" />
           </div>
-          <select id="sort-select" onchange="renderChamadaList()" aria-label="Ordenar lista"
-            class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-semibold text-slate-700 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-900">
+          <select id="sort-select" onchange="renderChamadaList()"
+            class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-900">
             <option value="antiguidade">Antiguidade</option>
-            <option value="nome">Nome (A-Z)</option>
+            <option value="nome">A → Z</option>
             <option value="status">Pendentes 1º</option>
           </select>
         </div>
 
-        <!-- Pílulas de Filtro -->
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-semibold">
-          <button onclick="setFilter('todos')" id="filter-todos" class="filter-pill px-3 py-1.5 rounded-full bg-slate-900 text-white shrink-0">Todos</button>
-          <button onclick="setFilter('pendente')" id="filter-pendente" class="filter-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0">Aguardando</button>
-          <button onclick="setFilter('no_horario')" id="filter-no_horario" class="filter-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0">No Horário</button>
-          <button onclick="setFilter('atrasado')" id="filter-atrasado" class="filter-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0">Atrasados</button>
-          <button onclick="setFilter('falta')" id="filter-falta" class="filter-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0">Faltas/Disp.</button>
+        <div class="flex gap-1.5 overflow-x-auto pb-1 text-[11px] font-bold">
+          <button onclick="setFilter('todos')" id="filter-todos" class="filter-pill px-3 py-1.5 rounded-full bg-slate-900 text-white shrink-0 transition">Todos</button>
+          <button onclick="setFilter('pendente')" id="filter-pendente" class="filter-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0 transition">Aguardando</button>
+          <button onclick="setFilter('no_horario')" id="filter-no_horario" class="filter-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0 transition">No Horário</button>
+          <button onclick="setFilter('atrasado')" id="filter-atrasado" class="filter-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0 transition">Atrasados</button>
+          <button onclick="setFilter('falta')" id="filter-falta" class="filter-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0 transition">Ausências</button>
         </div>
       </div>
 
-      <!-- LISTA DE CHAMADA DOS POLICIAIS -->
-      <div id="chamada-list" class="space-y-2.5">
-        <!-- Cards renderizados via JS -->
-      </div>
+      <!-- LISTA DE CHAMADA -->
+      <div id="chamada-list" class="space-y-2.5"></div>
 
-      <!-- Ações Rápidas no Fim da Lista -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-        <button onclick="confirmClearDayAttendance()" class="text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl flex items-center gap-1.5">
+      <!-- BOTÃO ZERAR DIA -->
+      <div class="pt-1 flex justify-end">
+        <button onclick="confirmClearDayAttendance()" class="text-xs font-bold text-rose-600 hover:text-rose-800 px-3 py-2 rounded-xl hover:bg-rose-50 transition flex items-center gap-1.5">
           <i class="fa-solid fa-rotate-left"></i>
-          <span>Zerar Marcações do Dia</span>
-        </button>
-
-        <button onclick="switchTab('efetivo')" class="text-xs font-semibold text-blue-900 hover:text-blue-950 bg-blue-50 border border-blue-200 px-3 py-2 rounded-xl flex items-center gap-1.5">
-          <i class="fa-solid fa-user-plus"></i>
-          <span>Adicionar Policial</span>
+          <span>Zerar marcações do dia</span>
         </button>
       </div>
     </section>
 
-    <!-- ================= ABA 2: CADASTRO E GESTÃO DE EFETIVO ================= -->
+    <!-- ================= ABA 2: EFETIVO & CONFIGURAÇÕES ================= -->
     <section id="view-efetivo" class="hidden space-y-4">
 
-      <!-- FORMULÁRIO DE ADIÇÃO / EDIÇÃO DE POLICIAL -->
+      <!-- INTEGRAÇÃO GOOGLE DRIVE / PLANILHA CENTRAL -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
-          <h2 id="form-policial-title" class="text-sm font-bold flex items-center gap-2">
-            <i class="fa-solid fa-user-plus text-amber-400"></i>
-            <span>Adicionar Policial ao Efetivo</span>
+          <h2 class="text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-brands fa-google-drive text-amber-400"></i>
+            <span>Banco de Dados no Google Drive</span>
           </h2>
-          <button id="btn-cancel-edit" onclick="resetPolicialForm()" class="hidden text-xs bg-slate-700 hover:bg-slate-600 px-2.5 py-1 rounded-lg">
-            Cancelar Edição
-          </button>
+          <span id="drive-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Não configurado</span>
         </div>
-
-        <form id="form-policial" onsubmit="handleSavePolicial(event)" class="p-4 space-y-3">
-          <input type="hidden" id="pm-edit-id" value="" />
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- Matrícula (6 números + 1 dígito) -->
-            <div>
-              <label for="pm-matricula" class="block text-xs font-bold text-slate-700 mb-1">
-                Matrícula (6 números + dígito) *
-              </label>
-              <input type="text" id="pm-matricula" inputmode="numeric" maxlength="8" placeholder="000000-0" required
-                oninput="maskMatricula(this)"
-                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-mono font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-blue-900" />
-            </div>
-
-            <!-- Graduação PMSC (Apenas Praças) -->
-            <div>
-              <label for="pm-graduacao" class="block text-xs font-bold text-slate-700 mb-1">
-                Graduação *
-              </label>
-              <select id="pm-graduacao" required
-                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-900">
-                <option value="ST PM">Subtenente PM (ST PM)</option>
-                <option value="1º Sgt PM">1º Sargento PM (1º Sgt PM)</option>
-                <option value="2º Sgt PM">2º Sargento PM (2º Sgt PM)</option>
-                <option value="3º Sgt PM">3º Sargento PM (3º Sgt PM)</option>
-                <option value="Cb PM">Cabo PM (Cb PM)</option>
-                <option value="Sd PM" selected>Soldado PM (Sd PM)</option>
-                <option value="Al Sd PM">Aluno Soldado PM (Al Sd PM)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- Nome de Guerra / Completo -->
-            <div>
-              <label for="pm-nome" class="block text-xs font-bold text-slate-700 mb-1">
-                Nome de Guerra / Completo *
-              </label>
-              <input type="text" id="pm-nome" placeholder="Ex: Silva Júnior" required
-                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900" />
-            </div>
-
-            <!-- Naipe / Instrumento com opção de adicionar novo -->
-            <div>
-              <label for="pm-naipe" class="block text-xs font-bold text-slate-700 mb-1">
-                Instrumento / Naipe
-              </label>
-              <div class="flex gap-1.5">
-                <select id="pm-naipe"
-                  class="flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-900">
-                  <!-- Preenchido dinamicamente via JS -->
-                </select>
-                <button type="button" onclick="openAddInstrumentModal(true)" title="Adicionar novo instrumento"
-                  class="px-3 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold text-xs shrink-0 flex items-center gap-1 transition">
-                  <i class="fa-solid fa-plus"></i>
-                  <span>Novo</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <button type="submit" class="w-full bg-blue-900 hover:bg-blue-950 active:scale-[0.99] text-white font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
-            <i class="fa-solid fa-check-circle text-amber-400"></i>
-            <span id="btn-submit-policial-text">Salvar Policial na Lista</span>
-          </button>
-        </form>
-      </div>
-
-      <!-- GERENCIADOR DE INSTRUMENTOS DA BANDA -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-        <div class="flex items-center justify-between gap-2">
+        <div class="p-4 space-y-3">
           <div>
-            <h3 class="text-xs font-bold uppercase text-slate-700 flex items-center gap-1.5">
-              <i class="fa-solid fa-guitar text-amber-600"></i>
-              <span>Instrumentos Cadastrados (<span id="instruments-count">0</span>)</span>
-            </h3>
-            <p class="text-[11px] text-slate-500">Adicione ou remova instrumentos disponíveis para o efetivo.</p>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">URL do App da Web (Google Apps Script /exec)</label>
+            <div class="flex gap-2">
+              <input type="url" id="drive-script-url" placeholder="https://script.google.com/macros/s/.../exec"
+                class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-900" />
+              <button onclick="saveDriveUrl()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">
+                Salvar URL
+              </button>
+            </div>
           </div>
-          <button type="button" onclick="openAddInstrumentModal(false)"
-            class="bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 shrink-0">
-            <i class="fa-solid fa-plus text-amber-400"></i>
-            <span>Adicionar Instrumento</span>
-          </button>
-        </div>
-        <div id="instruments-tags-list" class="flex flex-wrap gap-1.5 pt-1">
-          <!-- Renderizado via JS -->
-        </div>
-      </div>
-
-      <!-- BACKUP / COMPARTILHAMENTO DA LISTA DE EFETIVO -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-xs font-bold uppercase text-slate-700">Sincronizar / Compartilhar Efetivo</h3>
-            <p class="text-[11px] text-slate-500">Envie a lista de policiais cadastrados para outro celular.</p>
-          </div>
-          <i class="fa-solid fa-mobile-screen-button text-slate-400 text-lg"></i>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          <button onclick="exportRosterJSON()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-share-from-square text-amber-400"></i>
-            <span>Enviar Lista (JSON)</span>
-          </button>
-          <button onclick="openImportModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-file-import text-blue-900"></i>
-            <span>Importar Lista</span>
-          </button>
-          <button onclick="confirmClearDemoData()" class="col-span-2 sm:col-span-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-broom"></i>
-            <span>Limpar Efetivo</span>
-          </button>
-        </div>
-
-        <!-- INTEGRAÇÃO COM GOOGLE DRIVE (PLANILHAS) -->
-        <div class="pt-3 border-t border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-bold uppercase text-emerald-800 flex items-center gap-1.5">
-              <i class="fa-brands fa-google-drive text-emerald-600"></i>
-              <span>Banco de Dados no Google Drive</span>
-            </h4>
-            <span id="drive-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Não configurado</span>
-          </div>
-          <input type="url" id="drive-script-url" placeholder="Cole aqui a URL do App da Web do Google (/exec)"
-            onchange="saveDriveUrl()"
-            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="syncLoadFromDrive()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
+            <button onclick="syncLoadFromDrive()" class="bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
               <i class="fa-solid fa-cloud-arrow-down"></i>
               <span>Carregar do Drive</span>
             </button>
-            <button type="button" onclick="syncSaveToDrive()" class="bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-cloud-arrow-up text-amber-400"></i>
+            <button onclick="syncSaveToDrive()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
               <span>Salvar no Drive</span>
             </button>
           </div>
         </div>
       </div>
 
+      <!-- FORMULÁRIO DE CADASTRO / EDIÇÃO DE POLICIAL -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-900 text-white px-4 py-3">
+          <h2 id="form-policial-title" class="text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-user-plus text-amber-400"></i>
+            <span>Adicionar Policial ao Efetivo</span>
+          </h2>
+        </div>
+        <form id="form-policial" onsubmit="handleSavePolicial(event)" class="p-4 space-y-3">
+          <input type="hidden" id="pm-edit-id" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Matrícula (000000-0) *</label>
+              <input type="text" id="pm-matricula" oninput="maskMatricula(this)" maxlength="8" placeholder="928451-3" required
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-900" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Graduação *</label>
+              <select id="pm-graduacao" required
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-blue-900">
+                <option value="ST PM">ST PM</option>
+                <option value="1º Sgt PM">1º Sgt PM</option>
+                <option value="2º Sgt PM">2º Sgt PM</option>
+                <option value="3º Sgt PM">3º Sgt PM</option>
+                <option value="Cb PM">Cb PM</option>
+                <option value="Sd PM" selected>Sd PM</option>
+                <option value="Al Sd PM">Al Sd PM</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Instrumento / Naipe</label>
+              <div class="flex gap-1.5">
+                <select id="pm-naipe" class="flex-1 rounded-xl border border-slate-300 px-2.5 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-900"></select>
+                <button type="button" onclick="openAddInstrumentModal(true)" title="Novo Instrumento"
+                  class="px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm border border-amber-300">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nome de Guerra / Nome Completo *</label>
+            <input type="text" id="pm-nome" placeholder="Ex: Silva" required
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900" />
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <button type="submit" class="flex-1 bg-blue-900 hover:bg-blue-950 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-floppy-disk text-amber-400"></i>
+              <span id="btn-submit-policial-text">Salvar Policial na Lista</span>
+            </button>
+            <button type="button" id="btn-cancel-edit" onclick="resetPolicialForm()" class="hidden px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- GERENCIADOR DE INSTRUMENTOS -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-guitar text-amber-600"></i>
+            <span>Instrumentos Cadastrados (<span id="instruments-count">0</span>)</span>
+          </h3>
+          <button type="button" onclick="openAddInstrumentModal(false)" class="text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 px-3 py-1.5 rounded-xl border border-amber-300">
+            + Adicionar
+          </button>
+        </div>
+        <div id="instruments-tags-list" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
       <!-- LISTA DO EFETIVO CADASTRADO -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-          <h3 class="text-xs font-bold uppercase text-slate-700">Policiais Cadastrados (<span id="efetivo-list-count">0</span>)</h3>
-          <span class="text-[11px] text-slate-500">Ordenado por antiguidade</span>
+        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">
+            Efetivo Cadastrado (<span id="efetivo-list-count">0</span>)
+          </h3>
+          <div class="flex items-center gap-1.5">
+            <button onclick="exportRosterJSON()" class="text-[11px] font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 px-2.5 py-1.5 rounded-lg">
+              <i class="fa-solid fa-share mr-1"></i>Enviar JSON
+            </button>
+            <button onclick="openImportModal()" class="text-[11px] font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 px-2.5 py-1.5 rounded-lg">
+              <i class="fa-solid fa-file-import mr-1"></i>Importar
+            </button>
+            <button onclick="confirmClearDemoData()" class="text-[11px] font-bold bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 px-2.5 py-1.5 rounded-lg">
+              Limpar
+            </button>
+          </div>
         </div>
-        <div id="efetivo-list" class="divide-y divide-slate-100">
-          <!-- Renderizado via JS -->
-        </div>
+        <div id="efetivo-list" class="divide-y divide-slate-100"></div>
       </div>
     </section>
 
-    <!-- ================= ABA 3: RELATÓRIO E COMPARTILHAMENTO ================= -->
+    <!-- ================= ABA 3: RELATÓRIO & COMPARTILHAMENTO ================= -->
     <section id="view-relatorio" class="hidden space-y-4">
-
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-            <i class="fa-solid fa-file-lines text-blue-900"></i>
-            <span>Pré-visualização do Relatório</span>
+          <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-file-lines text-amber-600"></i>
+            <span>Prévia do Relatório Diário</span>
           </h2>
-          <button onclick="copyReportText()" class="text-xs font-bold text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
-            <i class="fa-regular fa-copy"></i>
-            <span>Copiar Texto</span>
+          <button onclick="updateReportPreview()" class="text-xs font-bold text-blue-900 hover:underline flex items-center gap-1">
+            <i class="fa-solid fa-rotate"></i> Atualizar
           </button>
         </div>
 
-        <textarea id="report-preview" readonly rows="14"
-          class="w-full rounded-xl bg-slate-900 text-slate-100 font-mono text-xs p-3.5 leading-relaxed focus:outline-none border border-slate-700"></textarea>
+        <textarea id="report-preview" rows="14" readonly
+          class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-xs text-slate-800 focus:outline-none"></textarea>
 
-        <!-- Botões Principais de Compartilhamento -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-          <button onclick="shareWhatsAppReport()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button onclick="shareWhatsAppReport()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
             <i class="fa-brands fa-whatsapp text-lg"></i>
-            <span>Compartilhar no WhatsApp</span>
+            <span>Enviar WhatsApp</span>
           </button>
-
-          <button onclick="exportCSVReport()" class="bg-blue-900 hover:bg-blue-950 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 text-sm">
-            <i class="fa-solid fa-file-csv text-amber-400 text-lg"></i>
-            <span>Baixar Planilha (.CSV)</span>
+          <button onclick="copyReportText()" class="bg-blue-900 hover:bg-blue-950 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
+            <i class="fa-solid fa-copy"></i>
+            <span>Copiar Texto</span>
+          </button>
+          <button onclick="exportCSVReport()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
+            <i class="fa-solid fa-file-csv text-amber-400"></i>
+            <span>Exportar CSV</span>
           </button>
         </div>
       </div>
@@ -488,364 +429,474 @@
 
   </main>
 
-  <!-- BARRA INFERIOR FIXA DE COMPARTILHAMENTO RÁPIDO (MOBILE) -->
-  <footer class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 z-20 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
-    <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
-      <div class="text-xs">
-        <span class="text-slate-500 block leading-none">Presentes:</span>
-        <span class="font-extrabold text-slate-900 text-sm"><span id="footer-presentes">0</span> / <span id="footer-total">0</span></span>
+  <!-- RODAPÉ FIXO DE RESUMO -->
+  <footer class="fixed bottom-0 left-0 right-0 bg-slate-900 text-white border-t border-amber-500/60 shadow-2xl z-20">
+    <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-user-check text-emerald-400"></i>
+        <span>Presentes: <strong id="footer-presentes" class="text-amber-400 font-mono text-base">0</strong> / <span id="footer-total" class="font-mono">0</span></span>
       </div>
-
-      <button onclick="shareWhatsAppReport()" class="flex-1 max-w-xs bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold py-2.5 px-4 rounded-xl shadow flex items-center justify-center gap-2 text-xs sm:text-sm transition">
-        <i class="fa-brands fa-whatsapp text-base"></i>
-        <span>Enviar Chamada</span>
+      <button onclick="switchTab('relatorio')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-3.5 py-1.5 rounded-xl text-xs transition flex items-center gap-1.5">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Fechar / Relatório</span>
       </button>
     </div>
   </footer>
 
-  <!-- JAVASCRIPT DA APLICAÇÃO -->
+  <!-- JAVASCRIPT DA APLICAÇÃO (ARQUITETURA MODULAR) -->
   <script>
-    // =========================================================================
-    // 1. CONSTANTES E HIERARQUIA MILITAR DA PMSC (APENAS GRADUAÇÕES / PRAÇAS)
-    // =========================================================================
-    const RANK_WEIGHT = {
-      'ST PM': 1,
-      'Subten PM': 1,
-      '1º Sgt PM': 2,
-      '2º Sgt PM': 3,
-      '3º Sgt PM': 4,
-      'Cb PM': 5,
-      'Sd PM': 6,
-      'Al Sd PM': 7
-    };
-
-    const STORAGE_KEYS = {
-      ROSTER: 'pmsc_banda_efetivo_v2',
-      CONFIG: 'pmsc_banda_config_v2',
-      ATTENDANCE: 'pmsc_banda_chamada_v2',
-      INSTRUMENTS: 'pmsc_banda_instrumentos_v2',
-      DRIVE_URL: 'pmsc_banda_drive_url_v1'
-    };
-
-    const DEFAULT_INSTRUMENTS = [
-      'Maestro / Regência',
-      'Clarinete',
-      'Saxofone Alto',
-      'Saxofone Tenor',
-      'Saxofone Barítono',
-      'Trompete',
-      'Trombone',
-      'Trompa',
-      'Bombardino / Eufônio',
-      'Tuba',
-      'Flauta Transversal',
-      'Oboé',
-      'Fagote',
-      'Percussão / Bateria',
-      'Contrabaixo',
-      'Teclado / Piano',
-      'Guitarra / Violão',
-      'Vocal',
-      'Arquivo / Apoio'
-    ];
-
-    const ABSENCE_REASONS = [
-      'Férias',
-      'Licença Tratamento de Saúde (LTS)',
-      'Folga / Dispensa',
-      'Missão / Serviço Externo',
-      'Curso / Instrução',
-      'Luto / Núpcias',
-      'Falta Injustificada',
-      'Outro'
-    ];
-
-    const LATE_REASONS = [
-      'Trânsito',
-      'Missão / Serviço Anterior',
-      'Problema Mecânico / Transporte',
-      'Questão Médica / Familiar',
-      'Outro'
-    ];
-
-    // Exemplos fictícios realistas (apenas graduações e matrícula 000000-0)
-    const DEMO_ROSTER = [
-      { id: 'pm-1', matricula: '927541-8', graduacao: 'ST PM', nome: 'Almeida (Maestro)', naipe: 'Maestro / Regência' },
-      { id: 'pm-2', matricula: '928910-4', graduacao: '1º Sgt PM', nome: 'Mendes', naipe: 'Clarinete' },
-      { id: 'pm-3', matricula: '930128-5', graduacao: '2º Sgt PM', nome: 'Cavalcanti', naipe: 'Trompete' },
-      { id: 'pm-4', matricula: '933890-1', graduacao: 'Cb PM', nome: 'Ferreira', naipe: 'Saxofone Alto' },
-      { id: 'pm-5', matricula: '935412-0', graduacao: 'Sd PM', nome: 'Oliveira', naipe: 'Percussão / Bateria' }
-    ];
-
-    // =========================================================================
-    // 2. ESTADO DA APLICAÇÃO
-    // =========================================================================
-    let state = {
-      roster: [],
-      instruments: [...DEFAULT_INSTRUMENTS],
-      config: {
-        responsavel: '',
-        evento: 'Sede da Banda / Ensaio Geral',
-        data: getTodayISODate(),
-        inicio: '07:30',
-        fim: '13:30',
-        tolerancia: 0
+    /**
+     * =========================================================================
+     * ARQUITETURA MODULAR - BANDA DE MÚSICA DA PMSC
+     * =========================================================================
+     * Para adicionar uma nova aba ou função no futuro (ex: Agenda, Escalas):
+     * 1. Crie um novo módulo em App.Modules.<NomeDoModulo>
+     * 2. Adicione o botão da aba no <nav> e a <section id="view-<nome>">
+     * 3. Registre os métodos de nuvem em App.Drive (se usar o Google Drive)
+     */
+    const App = {
+      // -----------------------------------------------------------------------
+      // MÓDULO: CONFIGURAÇÕES E CONSTANTES
+      // -----------------------------------------------------------------------
+      Config: {
+        RANK_WEIGHT: {
+          'ST PM': 1, 'Subten PM': 1, '1º Sgt PM': 2, '2º Sgt PM': 3,
+          '3º Sgt PM': 4, 'Cb PM': 5, 'Sd PM': 6, 'Al Sd PM': 7
+        },
+        STORAGE_KEYS: {
+          ROSTER: 'pmsc_banda_efetivo_v2',
+          CONFIG: 'pmsc_banda_config_v2',
+          ATTENDANCE: 'pmsc_banda_chamada_v2',
+          INSTRUMENTS: 'pmsc_banda_instrumentos_v2',
+          DRIVE_URL: 'pmsc_banda_drive_url_v1'
+        },
+        DEFAULT_INSTRUMENTS: [
+          'Maestro / Regência', 'Clarinete', 'Saxofone Alto', 'Saxofone Tenor',
+          'Saxofone Barítono', 'Trompete', 'Trombone', 'Trompa', 'Bombardino / Eufônio',
+          'Tuba', 'Flauta Transversal', 'Oboé', 'Fagote', 'Percussão / Bateria',
+          'Contrabaixo', 'Teclado / Piano', 'Guitarra / Violão', 'Vocal', 'Arquivo / Apoio'
+        ],
+        ABSENCE_REASONS: [
+          'Férias', 'Licença Tratamento de Saúde (LTS)', 'Folga / Dispensa',
+          'Missão / Serviço Externo', 'Curso / Instrução', 'Luto / Núpcias',
+          'Falta Injustificada', 'Outro'
+        ],
+        LATE_REASONS: [
+          'Trânsito', 'Missão / Serviço Anterior', 'Problema Mecânico / Transporte',
+          'Questão Médica / Familiar', 'Outro'
+        ],
+        DEMO_ROSTER: [
+          { id: '01', matricula: '927541-8', graduacao: 'ST PM', nome: 'Almeida (Maestro)', naipe: 'Maestro / Regência' },
+          { id: '02', matricula: '928910-4', graduacao: '1º Sgt PM', nome: 'Mendes', naipe: 'Clarinete' },
+          { id: '03', matricula: '930128-5', graduacao: '2º Sgt PM', nome: 'Cavalcanti', naipe: 'Trompete' },
+          { id: '04', matricula: '933890-1', graduacao: 'Cb PM', nome: 'Ferreira', naipe: 'Saxofone Alto' },
+          { id: '05', matricula: '935412-0', graduacao: 'Sd PM', nome: 'Oliveira', naipe: 'Percussão / Bateria' }
+        ]
       },
-      // Mapa: { [policialId]: { status: 'presente'|'falta'|'dispensado', arrivalTime: 'HH:MM:SS', lateMinutes: 0, reason: '', note: '' } }
-      attendance: {},
-      currentFilter: 'todos',
-      timeOffsetMs: 0
+
+      // -----------------------------------------------------------------------
+      // MÓDULO: ESTADO CENTRAL DA APLICAÇÃO
+      // -----------------------------------------------------------------------
+      State: {
+        roster: [],
+        instruments: [],
+        config: {
+          responsavel: '',
+          evento: 'Sede da Banda / Ensaio Geral',
+          data: '',
+          inicio: '07:30',
+          fim: '13:30',
+          tolerancia: 0
+        },
+        attendance: {},
+        currentFilter: 'todos',
+        timeOffsetMs: 0
+      },
+
+      // -----------------------------------------------------------------------
+      // MÓDULO: UTILITÁRIOS GERAIS
+      // -----------------------------------------------------------------------
+      Utils: {
+        getTodayISODate() {
+          const now = new Date();
+          const tzOffset = now.getTimezoneOffset() * 60000;
+          return new Date(now - tzOffset).toISOString().split('T')[0];
+        },
+        formatDateBR(isoDate) {
+          if (!isoDate || !isoDate.includes('-')) return isoDate || '';
+          const [y, m, d] = isoDate.split('-');
+          return `${d}/${m}/${y}`;
+        },
+        formatTimeHHMMSS(date) {
+          return [
+            String(date.getHours()).padStart(2, '0'),
+            String(date.getMinutes()).padStart(2, '0'),
+            String(date.getSeconds()).padStart(2, '0')
+          ].join(':');
+        },
+        timeStringToSeconds(timeStr) {
+          const [h = 0, m = 0, s = 0] = timeStr.split(':').map(Number);
+          return h * 3600 + m * 60 + s;
+        },
+        escapeHTML(str) {
+          return String(str)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        },
+        copyToClipboard(text) {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // MÓDULO: ARMAZENAMENTO LOCAL (LOCALSTORAGE)
+      // -----------------------------------------------------------------------
+      Storage: {
+        loadAll() {
+          try {
+            const K = App.Config.STORAGE_KEYS;
+            const inst = JSON.parse(localStorage.getItem(K.INSTRUMENTS) || 'null');
+            App.State.instruments = Array.isArray(inst) && inst.length > 0
+              ? inst
+              : [...App.Config.DEFAULT_INSTRUMENTS];
+
+            const roster = JSON.parse(localStorage.getItem(K.ROSTER) || 'null');
+            App.State.roster = Array.isArray(roster) ? roster : [...App.Config.DEMO_ROSTER];
+
+            const cfg = JSON.parse(localStorage.getItem(K.CONFIG) || 'null');
+            App.State.config = {
+              ...App.State.config,
+              data: App.Utils.getTodayISODate(),
+              ...(cfg || {})
+            };
+            if (!App.State.config.data) App.State.config.data = App.Utils.getTodayISODate();
+
+            const att = JSON.parse(localStorage.getItem(K.ATTENDANCE) || 'null');
+            App.State.attendance = att && typeof att === 'object' ? att : {};
+          } catch (e) {
+            console.error('Erro ao ler dados locais:', e);
+            App.UI.toast('Erro ao carregar dados salvos.', 'error');
+          }
+        },
+        saveRoster() {
+          try {
+            localStorage.setItem(App.Config.STORAGE_KEYS.ROSTER, JSON.stringify(App.State.roster));
+          } catch (e) {
+            App.UI.toast('Erro ao salvar efetivo no navegador.', 'error');
+          }
+        },
+        saveInstruments() {
+          try {
+            localStorage.setItem(App.Config.STORAGE_KEYS.INSTRUMENTS, JSON.stringify(App.State.instruments));
+          } catch (e) { /* silencioso */ }
+        },
+        saveAttendance() {
+          try {
+            localStorage.setItem(App.Config.STORAGE_KEYS.ATTENDANCE, JSON.stringify(App.State.attendance));
+          } catch (e) {
+            App.UI.toast('Erro ao salvar chamada no navegador.', 'error');
+          }
+        },
+        saveConfig() {
+          try {
+            localStorage.setItem(App.Config.STORAGE_KEYS.CONFIG, JSON.stringify(App.State.config));
+          } catch (e) { /* silencioso */ }
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // MÓDULO: INTEGRAÇÃO GOOGLE DRIVE / APPS SCRIPT
+      // -----------------------------------------------------------------------
+      Drive: {
+        getUrl() {
+          return localStorage.getItem(App.Config.STORAGE_KEYS.DRIVE_URL) || '';
+        },
+        initUI() {
+          const savedUrl = this.getUrl();
+          const input = document.getElementById('drive-script-url');
+          const badge = document.getElementById('drive-status-badge');
+          if (input) input.value = savedUrl;
+          if (badge) {
+            badge.textContent = savedUrl ? 'Conectado' : 'Não configurado';
+            badge.className = savedUrl
+              ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800'
+              : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
+          }
+        },
+        saveUrl() {
+          const url = (document.getElementById('drive-script-url')?.value || '').trim();
+          localStorage.setItem(App.Config.STORAGE_KEYS.DRIVE_URL, url);
+          this.initUI();
+          if (url) App.UI.toast('URL do Google Drive salva neste aparelho!', 'success');
+        },
+        async post(payload) {
+          const url = this.getUrl();
+          if (!url) throw new Error('Cole primeiro a URL do Apps Script (/exec).');
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || 'Falha na resposta do Google Drive.');
+          return json;
+        },
+        async loadAll() {
+          const url = this.getUrl();
+          if (!url) return App.UI.toast('Cole primeiro a URL do Apps Script (/exec).', 'warning');
+          App.UI.toast('Carregando efetivo do Google Drive...', 'info');
+          try {
+            const res = await fetch(url);
+            const data = await res.json();
+            if (data.ok && Array.isArray(data.efetivo)) {
+              App.State.roster = data.efetivo;
+              App.Storage.saveRoster();
+              App.renderAll();
+              App.UI.toast(`${data.efetivo.length} policial(is) carregado(s) do Drive!`, 'success');
+            } else {
+              App.UI.toast('Resposta inesperada da planilha.', 'error');
+            }
+          } catch (err) {
+            App.UI.toast('Erro ao conectar com o Google Drive.', 'error');
+          }
+        },
+        async saveAll() {
+          if (!this.getUrl()) return App.UI.toast('Cole primeiro a URL do Apps Script (/exec).', 'warning');
+          App.UI.toast('Salvando dados no Google Drive...', 'info');
+          try {
+            await this.post({ action: 'saveRoster', roster: App.State.roster });
+            const records = App.Modules.Relatorio.buildRecordsArray();
+            if (records.length > 0) {
+              await this.post({ action: 'saveAttendance', records });
+            }
+            App.UI.toast('Dados salvos com sucesso na planilha do Google Drive!', 'success');
+          } catch (err) {
+            App.UI.toast('Erro ao salvar no Drive: ' + err.message, 'error');
+          }
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // MÓDULO: RELÓGIO EM TEMPO REAL
+      // -----------------------------------------------------------------------
+      Clock: {
+        now() {
+          return new Date(Date.now() + (App.State.timeOffsetMs || 0));
+        },
+        updateUI() {
+          const now = this.now();
+          const clockEl = document.getElementById('live-clock');
+          const dateEl = document.getElementById('live-date');
+          if (clockEl) clockEl.textContent = App.Utils.formatTimeHHMMSS(now);
+          if (dateEl) {
+            dateEl.textContent = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+          }
+        },
+        start() {
+          this.updateUI();
+          setInterval(() => this.updateUI(), 1000);
+        },
+        async sync() {
+          const dot = document.getElementById('clock-status-dot');
+          try {
+            const res = await fetch('https://worldtimeapi.org/api/timezone/America/Sao_Paulo');
+            if (!res.ok) throw new Error('Falha');
+            const data = await res.json();
+            App.State.timeOffsetMs = new Date(data.datetime).getTime() - Date.now();
+            this.updateUI();
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 live-dot';
+            App.UI.toast('Relógio sincronizado com Horário de Brasília.', 'success');
+          } catch (e) {
+            App.State.timeOffsetMs = 0;
+            this.updateUI();
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 live-dot';
+            App.UI.toast('Usando horário local do dispositivo.', 'info');
+          }
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // MÓDULO: INTERFACE (NAVEGAÇÃO, MODAIS, TOASTS)
+      // -----------------------------------------------------------------------
+      UI: {
+        switchTab(tabName) {
+          ['chamada', 'efetivo', 'relatorio'].forEach(t => {
+            document.getElementById(`view-${t}`)?.classList.add('hidden');
+            const btn = document.getElementById(`tab-btn-${t}`);
+            if (btn) {
+              btn.classList.remove('tab-active');
+              btn.classList.add('text-slate-300');
+            }
+          });
+          document.getElementById(`view-${tabName}`)?.classList.remove('hidden');
+          const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+          if (activeBtn) {
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-slate-300');
+          }
+          if (tabName === 'relatorio') App.Modules.Relatorio.updatePreview();
+        },
+        openModal(title, bodyHTML, footerHTML) {
+          document.getElementById('modal-title').innerHTML = `<i class="fa-solid fa-shield-halved text-amber-500"></i><span>${title}</span>`;
+          document.getElementById('modal-body').innerHTML = bodyHTML;
+          document.getElementById('modal-footer').innerHTML = footerHTML;
+          const modal = document.getElementById('custom-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        },
+        closeModal() {
+          const modal = document.getElementById('custom-modal');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        },
+        toast(message, type = 'info') {
+          const container = document.getElementById('toast-container');
+          const colors = {
+            success: 'bg-emerald-800 text-white border-emerald-500',
+            warning: 'bg-amber-700 text-white border-amber-400',
+            error: 'bg-rose-800 text-white border-rose-500',
+            info: 'bg-slate-900 text-white border-slate-600'
+          };
+          const icons = {
+            success: 'fa-circle-check', warning: 'fa-triangle-exclamation',
+            error: 'fa-circle-xmark', info: 'fa-circle-info'
+          };
+          const el = document.createElement('div');
+          el.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2.5 transition-all duration-300 pointer-events-auto`;
+          el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm shrink-0"></i><span>${App.Utils.escapeHTML(message)}</span>`;
+          container.appendChild(el);
+          setTimeout(() => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(-8px)';
+            setTimeout(() => el.remove(), 300);
+          }, 3200);
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // MÓDULOS DE NEGÓCIO (CHAMADA, EFETIVO, RELATÓRIO)
+      // -----------------------------------------------------------------------
+      Modules: {
+        Chamada: {
+          calculateLateMinutes(arrivalHHMMSS, startHHMM, toleranceMin = 0) {
+            const arrivalSec = App.Utils.timeStringToSeconds(arrivalHHMMSS);
+            const limitSec = App.Utils.timeStringToSeconds(startHHMM) + (toleranceMin * 60);
+            if (arrivalSec <= limitSec) return 0;
+            return Math.max(1, Math.ceil((arrivalSec - limitSec) / 60));
+          },
+          formatReason(rec) {
+            if (!rec) return '';
+            if (rec.reason && rec.reason !== 'Outro') return rec.note ? `${rec.reason} — ${rec.note}` : rec.reason;
+            if (rec.reason === 'Outro') return rec.note || 'Outro motivo';
+            return rec.note || '';
+          }
+        },
+        Efetivo: {
+          getSorted(sortBy = 'antiguidade') {
+            return [...App.State.roster].sort((a, b) => {
+              if (sortBy === 'status') {
+                const aDone = !!App.State.attendance[a.id];
+                const bDone = !!App.State.attendance[b.id];
+                if (aDone !== bDone) return aDone ? 1 : -1;
+              }
+              if (sortBy === 'nome') return a.nome.localeCompare(b.nome, 'pt-BR');
+              const wA = App.Config.RANK_WEIGHT[a.graduacao] || 99;
+              const wB = App.Config.RANK_WEIGHT[b.graduacao] || 99;
+              if (wA !== wB) return wA - wB;
+              return a.nome.localeCompare(b.nome, 'pt-BR');
+            });
+          }
+        },
+        Relatorio: {
+          buildRecordsArray() {
+            const records = [];
+            App.State.roster.forEach(pm => {
+              const rec = App.State.attendance[pm.id];
+              if (!rec) return;
+              records.push({
+                data: App.Utils.formatDateBR(App.State.config.data),
+                evento: App.State.config.evento || 'Expediente',
+                inicio: App.State.config.inicio,
+                fim: App.State.config.fim,
+                responsavel: App.State.config.responsavel || 'Não informado',
+                matricula: pm.matricula,
+                graduacao: pm.graduacao,
+                nome: pm.nome,
+                naipe: pm.naipe || '',
+                status: rec.status === 'presente'
+                  ? (rec.lateMinutes > 0 ? 'Atrasado' : 'No Horário')
+                  : (rec.status === 'dispensado' ? 'Ausência Justificada' : 'Falta Injustificada'),
+                arrivalTime: rec.arrivalTime || '',
+                lateMinutes: rec.lateMinutes || 0,
+                motivo: App.Modules.Chamada.formatReason(rec)
+              });
+            });
+            return records;
+          },
+          updatePreview() {
+            updateReportPreview();
+          }
+        }
+      },
+
+      renderAll() {
+        updateStats();
+        renderChamadaList();
+        renderEfetivoList();
+        updateReportPreview();
+      }
     };
 
+    // Atalhos globais para compatibilidade com os eventos HTML (onclick/onchange)
+    const RANK_WEIGHT = App.Config.RANK_WEIGHT;
+    const STORAGE_KEYS = App.Config.STORAGE_KEYS;
+    const DEFAULT_INSTRUMENTS = App.Config.DEFAULT_INSTRUMENTS;
+    const ABSENCE_REASONS = App.Config.ABSENCE_REASONS;
+    const LATE_REASONS = App.Config.LATE_REASONS;
+    const DEMO_ROSTER = App.Config.DEMO_ROSTER;
+    const state = App.State;
+
+    const getTodayISODate = () => App.Utils.getTodayISODate();
+    const formatDateBR = (d) => App.Utils.formatDateBR(d);
+    const formatTimeHHMMSS = (d) => App.Utils.formatTimeHHMMSS(d);
+    const escapeHTML = (s) => App.Utils.escapeHTML(s);
+    const copyToClipboardFallback = (t) => App.Utils.copyToClipboard(t);
+    const loadFromStorage = () => App.Storage.loadAll();
+    const saveRoster = () => App.Storage.saveRoster();
+    const saveInstruments = () => App.Storage.saveInstruments();
+    const saveAttendance = () => App.Storage.saveAttendance();
+    const initDriveSyncUI = () => App.Drive.initUI();
+    const saveDriveUrl = () => App.Drive.saveUrl();
+    const syncLoadFromDrive = () => App.Drive.loadAll();
+    const syncSaveToDrive = () => App.Drive.saveAll();
+    const getCurrentDeviceTime = () => App.Clock.now();
+    const startLiveClock = () => App.Clock.start();
+    const syncTimeWithInternet = () => App.Clock.sync();
+    const switchTab = (t) => App.UI.switchTab(t);
+    const openModal = (t, b, f) => App.UI.openModal(t, b, f);
+    const closeModal = () => App.UI.closeModal();
+    const showToast = (m, t) => App.UI.toast(m, t);
+    const calculateLateMinutes = (a, s, t) => App.Modules.Chamada.calculateLateMinutes(a, s, t);
+    const formatReasonDisplay = (r) => App.Modules.Chamada.formatReason(r);
+    const getSortedRoster = (s) => App.Modules.Efetivo.getSorted(s);
+    const renderAll = () => App.renderAll();
+
     // =========================================================================
-    // 3. INICIALIZAÇÃO E PERSISTÊNCIA (LOCALSTORAGE)
+    // INICIALIZAÇÃO
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      loadFromStorage();
+      App.Storage.loadAll();
       bindConfigInputs();
       renderInstrumentOptions();
-      initDriveSyncUI();
-      startLiveClock();
-      renderAll();
+      App.Drive.initUI();
+      App.Clock.start();
+      App.renderAll();
     });
-
-    function initDriveSyncUI() {
-      const savedUrl = localStorage.getItem(STORAGE_KEYS.DRIVE_URL) || '';
-      const input = document.getElementById('drive-script-url');
-      const badge = document.getElementById('drive-status-badge');
-      if (input) input.value = savedUrl;
-      if (badge) {
-        if (savedUrl) {
-          badge.textContent = 'Conectado';
-          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
-        } else {
-          badge.textContent = 'Não configurado';
-          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
-        }
-      }
-    }
-
-    function saveDriveUrl() {
-      const url = (document.getElementById('drive-script-url')?.value || '').trim();
-      localStorage.setItem(STORAGE_KEYS.DRIVE_URL, url);
-      initDriveSyncUI();
-      if (url) showToast('URL do Google Drive salva neste aparelho!', 'success');
-    }
-
-    async function syncLoadFromDrive() {
-      const url = localStorage.getItem(STORAGE_KEYS.DRIVE_URL) || '';
-      if (!url) {
-        showToast('Cole primeiro a URL do Apps Script (/exec).', 'warning');
-        return;
-      }
-      showToast('Carregando efetivo do Google Drive...', 'info');
-      try {
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data.ok && Array.isArray(data.efetivo)) {
-          state.roster = data.efetivo;
-          saveRoster();
-          renderAll();
-          showToast(`${data.efetivo.length} policial(is) carregado(s) do Drive!`, 'success');
-        } else {
-          showToast('Resposta inesperada da planilha.', 'error');
-        }
-      } catch (err) {
-        console.error(err);
-        showToast('Erro ao conectar com o Google Drive. Verifique a URL e a permissão "Qualquer pessoa".', 'error');
-      }
-    }
-
-    async function syncSaveToDrive() {
-      const url = localStorage.getItem(STORAGE_KEYS.DRIVE_URL) || '';
-      if (!url) {
-        showToast('Cole primeiro a URL do Apps Script (/exec).', 'warning');
-        return;
-      }
-      showToast('Salvando dados no Google Drive...', 'info');
-      try {
-        // 1. Salva a lista do efetivo
-        await fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'saveRoster',
-            roster: state.roster
-          })
-        });
-
-        // 2. Salva os registros da chamada atual (se houver marcações)
-        const records = [];
-        state.roster.forEach(pm => {
-          const rec = state.attendance[pm.id];
-          if (!rec) return;
-          records.push({
-            data: formatDateBR(state.config.data),
-            evento: state.config.evento || 'Expediente',
-            inicio: state.config.inicio,
-            fim: state.config.fim,
-            responsavel: state.config.responsavel || 'Não informado',
-            matricula: pm.matricula,
-            graduacao: pm.graduacao,
-            nome: pm.nome,
-            naipe: pm.naipe || '',
-            status: rec.status === 'presente'
-              ? (rec.lateMinutes > 0 ? 'Atrasado' : 'No Horário')
-              : (rec.status === 'dispensado' ? 'Ausência Justificada' : 'Falta Injustificada'),
-            arrivalTime: rec.arrivalTime || '',
-            lateMinutes: rec.lateMinutes || 0,
-            motivo: formatReasonDisplay(rec)
-          });
-        });
-
-        if (records.length > 0) {
-          await fetch(url, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              action: 'saveAttendance',
-              records: records
-            })
-          });
-        }
-
-        showToast('Dados enviados para a planilha no Google Drive!', 'success');
-      } catch (err) {
-        console.error(err);
-        showToast('Erro ao enviar dados para o Drive.', 'error');
-      }
-    }
-
-    function getTodayISODate() {
-      const now = new Date();
-      const tzOffset = now.getTimezoneOffset() * 60000;
-      return new Date(now - tzOffset).toISOString().split('T')[0];
-    }
-
-    function loadFromStorage() {
-      try {
-        // Carregar Instrumentos
-        const savedInstruments = localStorage.getItem(STORAGE_KEYS.INSTRUMENTS);
-        if (savedInstruments) {
-          const parsedInst = JSON.parse(savedInstruments);
-          if (Array.isArray(parsedInst) && parsedInst.length > 0) {
-            state.instruments = parsedInst;
-          }
-        } else {
-          saveInstruments();
-        }
-
-        // Carregar Efetivo
-        const savedRoster = localStorage.getItem(STORAGE_KEYS.ROSTER);
-        if (savedRoster) {
-          state.roster = JSON.parse(savedRoster);
-        } else {
-          state.roster = [...DEMO_ROSTER];
-          saveRoster();
-        }
-
-        // Carregar Configurações do Expediente
-        const savedConfig = localStorage.getItem(STORAGE_KEYS.CONFIG);
-        if (savedConfig) {
-          state.config = { ...state.config, ...JSON.parse(savedConfig) };
-          if (!state.config.data) state.config.data = getTodayISODate();
-        }
-
-        // Carregar Chamada
-        const savedAttendance = localStorage.getItem(STORAGE_KEYS.ATTENDANCE);
-        if (savedAttendance) {
-          state.attendance = JSON.parse(savedAttendance);
-        }
-      } catch (e) {
-        console.error('Erro ao ler dados locais:', e);
-        showToast('Erro ao carregar dados salvos.', 'error');
-      }
-    }
-
-    function saveRoster() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.ROSTER, JSON.stringify(state.roster));
-      } catch (e) {
-        console.error('Erro ao salvar efetivo no navegador:', e);
-        showToast('Atenção: não foi possível salvar no navegador (verifique se não está em aba anônima).', 'error');
-      }
-    }
-
-    function saveInstruments() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.INSTRUMENTS, JSON.stringify(state.instruments));
-      } catch (e) {
-        console.error('Erro ao salvar instrumentos:', e);
-      }
-    }
-
-    function saveAttendance() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.ATTENDANCE, JSON.stringify(state.attendance));
-      } catch (e) {
-        console.error('Erro ao salvar chamada:', e);
-        showToast('Atenção: não foi possível salvar a chamada neste navegador.', 'error');
-      }
-    }
-
-    // =========================================================================
-    // 4. RELÓGIO EM TEMPO REAL, SINCRONIZAÇÃO E CONFIGURAÇÕES DO EXPEDIENTE
-    // =========================================================================
-    function getCurrentDeviceTime() {
-      return new Date(Date.now() + (state.timeOffsetMs || 0));
-    }
-
-    function formatTimeHHMMSS(date) {
-      const h = String(date.getHours()).padStart(2, '0');
-      const m = String(date.getMinutes()).padStart(2, '0');
-      const s = String(date.getSeconds()).padStart(2, '0');
-      return `${h}:${m}:${s}`;
-    }
-
-    function formatDateBR(isoDate) {
-      if (!isoDate || !isoDate.includes('-')) return isoDate || '';
-      const [y, m, d] = isoDate.split('-');
-      return `${d}/${m}/${y}`;
-    }
-
-    function updateClockUI() {
-      const now = getCurrentDeviceTime();
-      const clockEl = document.getElementById('live-clock');
-      const dateEl = document.getElementById('live-date');
-      if (clockEl) clockEl.textContent = formatTimeHHMMSS(now);
-      if (dateEl) {
-        const d = String(now.getDate()).padStart(2, '0');
-        const m = String(now.getMonth() + 1).padStart(2, '0');
-        const y = now.getFullYear();
-        dateEl.textContent = `${d}/${m}/${y}`;
-      }
-    }
-
-    function startLiveClock() {
-      updateClockUI();
-      setInterval(updateClockUI, 1000);
-    }
-
-    async function syncTimeWithInternet() {
-      const dot = document.getElementById('clock-status-dot');
-      try {
-        const res = await fetch('https://worldtimeapi.org/api/timezone/America/Sao_Paulo');
-        if (!res.ok) throw new Error('Falha na API de horário');
-        const data = await res.json();
-        const serverMs = new Date(data.datetime).getTime();
-        state.timeOffsetMs = serverMs - Date.now();
-        updateClockUI();
-        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 live-dot';
-        showToast('Relógio sincronizado com a internet (Horário de Brasília).', 'success');
-      } catch (e) {
-        state.timeOffsetMs = 0;
-        updateClockUI();
-        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 live-dot';
-        showToast('Usando horário local do dispositivo.', 'info');
-      }
-    }
 
     function bindConfigInputs() {
       const respEl = document.getElementById('cfg-responsavel');
@@ -898,27 +949,6 @@
       const m = parts[1] || 0;
       const s = parts[2] || 0;
       return h * 3600 + m * 60 + s;
-    }
-
-    function calculateLateMinutes(arrivalHHMMSS, startHHMM, toleranceMin = 0) {
-      const arrivalSec = timeStringToSeconds(arrivalHHMMSS);
-      const limitSec = timeStringToSeconds(startHHMM) + (toleranceMin * 60);
-      if (arrivalSec <= limitSec) {
-        return 0;
-      }
-      const diffSec = arrivalSec - limitSec;
-      return Math.max(1, Math.ceil(diffSec / 60));
-    }
-
-    function formatReasonDisplay(rec) {
-      if (!rec) return '';
-      if (rec.reason && rec.reason !== 'Outro') {
-        return rec.note ? `${rec.reason} — ${rec.note}` : rec.reason;
-      }
-      if (rec.reason === 'Outro') {
-        return rec.note ? rec.note : 'Outro motivo';
-      }
-      return rec.note || '';
     }
 
     function registerArrival(pmId) {
@@ -1363,13 +1393,6 @@
     // =========================================================================
     // 7. RENDERIZAÇÃO DA INTERFACE
     // =========================================================================
-    function renderAll() {
-      updateStats();
-      renderChamadaList();
-      renderEfetivoList();
-      updateReportPreview();
-    }
-
     function updateStats() {
       const total = state.roster.length;
       let pontual = 0;
@@ -1408,24 +1431,6 @@
         activeBtn.className = 'filter-pill px-3 py-1.5 rounded-full bg-slate-900 text-white shrink-0 transition';
       }
       renderChamadaList();
-    }
-
-    function getSortedRoster(sortBy) {
-      return [...state.roster].sort((a, b) => {
-        if (sortBy === 'status') {
-          const aDone = !!state.attendance[a.id];
-          const bDone = !!state.attendance[b.id];
-          if (aDone !== bDone) return aDone ? 1 : -1;
-        }
-        if (sortBy === 'nome') {
-          return a.nome.localeCompare(b.nome, 'pt-BR');
-        }
-        // Padrão: antiguidade militar (Praças), depois nome
-        const wA = RANK_WEIGHT[a.graduacao] || 99;
-        const wB = RANK_WEIGHT[b.graduacao] || 99;
-        if (wA !== wB) return wA - wB;
-        return a.nome.localeCompare(b.nome, 'pt-BR');
-      });
     }
 
     function renderChamadaList() {
@@ -1733,15 +1738,6 @@
       showToast('Relatório copiado para a área de transferência!', 'success');
     }
 
-    function copyToClipboardFallback(text) {
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-    }
-
     function exportCSVReport() {
       const sorted = getSortedRoster('antiguidade');
       const headers = ['Data', 'Evento', 'Inicio_Expediente', 'Fim_Expediente', 'Responsavel', 'Matricula', 'Graduacao', 'Nome', 'Instrumento', 'Status', 'Hora_Chegada', 'Minutos_Atraso', 'Motivo_Observacao'];
@@ -1863,24 +1859,6 @@
     // =========================================================================
     // 9. NAVEGAÇÃO, MODAIS E TOASTS
     // =========================================================================
-    function switchTab(tabName) {
-      ['chamada', 'efetivo', 'relatorio'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.add('hidden');
-        const btn = document.getElementById(`tab-btn-${t}`);
-        btn.classList.remove('tab-active');
-        btn.classList.add('text-slate-300');
-      });
-
-      document.getElementById(`view-${tabName}`).classList.remove('hidden');
-      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-      activeBtn.classList.add('tab-active');
-      activeBtn.classList.remove('text-slate-300');
-
-      if (tabName === 'relatorio') {
-        updateReportPreview();
-      }
-    }
-
     function toggleExpedienteCard() {
       const body = document.getElementById('expediente-form-body');
       const chevron = document.getElementById('expediente-chevron');
@@ -1888,56 +1866,6 @@
       const isHidden = body.classList.toggle('hidden');
       chevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
       label.textContent = isHidden ? 'Editar' : 'Ocultar';
-    }
-
-    function openModal(title, bodyHTML, footerHTML) {
-      document.getElementById('modal-title').innerHTML = `<i class="fa-solid fa-shield-halved text-amber-500"></i><span>${title}</span>`;
-      document.getElementById('modal-body').innerHTML = bodyHTML;
-      document.getElementById('modal-footer').innerHTML = footerHTML;
-      const modal = document.getElementById('custom-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('custom-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const colors = {
-        success: 'bg-emerald-800 text-white border-emerald-500',
-        warning: 'bg-amber-700 text-white border-amber-400',
-        error: 'bg-rose-800 text-white border-rose-500',
-        info: 'bg-slate-900 text-white border-slate-600'
-      };
-      const icons = {
-        success: 'fa-circle-check',
-        warning: 'fa-triangle-exclamation',
-        error: 'fa-circle-xmark',
-        info: 'fa-circle-info'
-      };
-
-      const toast = document.createElement('div');
-      toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2.5 transition-all duration-300 pointer-events-auto`;
-      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm shrink-0"></i><span>${escapeHTML(message)}</span>`;
-
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(-8px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
-    }
-
-    function escapeHTML(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
     }
   </script>
 </body>
