@@ -415,6 +415,30 @@
             <span>Limpar Efetivo</span>
           </button>
         </div>
+
+        <!-- INTEGRAÇÃO COM GOOGLE DRIVE (PLANILHAS) -->
+        <div class="pt-3 border-t border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase text-emerald-800 flex items-center gap-1.5">
+              <i class="fa-brands fa-google-drive text-emerald-600"></i>
+              <span>Banco de Dados no Google Drive</span>
+            </h4>
+            <span id="drive-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Não configurado</span>
+          </div>
+          <input type="url" id="drive-script-url" placeholder="Cole aqui a URL do App da Web do Google (/exec)"
+            onchange="saveDriveUrl()"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="syncLoadFromDrive()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-cloud-arrow-down"></i>
+              <span>Carregar do Drive</span>
+            </button>
+            <button type="button" onclick="syncSaveToDrive()" class="bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-cloud-arrow-up text-amber-400"></i>
+              <span>Salvar no Drive</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- LISTA DO EFETIVO CADASTRADO -->
@@ -499,7 +523,8 @@
       ROSTER: 'pmsc_banda_efetivo_v2',
       CONFIG: 'pmsc_banda_config_v2',
       ATTENDANCE: 'pmsc_banda_chamada_v2',
-      INSTRUMENTS: 'pmsc_banda_instrumentos_v2'
+      INSTRUMENTS: 'pmsc_banda_instrumentos_v2',
+      DRIVE_URL: 'pmsc_banda_drive_url_v1'
     };
 
     const DEFAULT_INSTRUMENTS = [
@@ -579,9 +604,119 @@
       loadFromStorage();
       bindConfigInputs();
       renderInstrumentOptions();
+      initDriveSyncUI();
       startLiveClock();
       renderAll();
     });
+
+    function initDriveSyncUI() {
+      const savedUrl = localStorage.getItem(STORAGE_KEYS.DRIVE_URL) || '';
+      const input = document.getElementById('drive-script-url');
+      const badge = document.getElementById('drive-status-badge');
+      if (input) input.value = savedUrl;
+      if (badge) {
+        if (savedUrl) {
+          badge.textContent = 'Conectado';
+          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        } else {
+          badge.textContent = 'Não configurado';
+          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
+        }
+      }
+    }
+
+    function saveDriveUrl() {
+      const url = (document.getElementById('drive-script-url')?.value || '').trim();
+      localStorage.setItem(STORAGE_KEYS.DRIVE_URL, url);
+      initDriveSyncUI();
+      if (url) showToast('URL do Google Drive salva neste aparelho!', 'success');
+    }
+
+    async function syncLoadFromDrive() {
+      const url = localStorage.getItem(STORAGE_KEYS.DRIVE_URL) || '';
+      if (!url) {
+        showToast('Cole primeiro a URL do Apps Script (/exec).', 'warning');
+        return;
+      }
+      showToast('Carregando efetivo do Google Drive...', 'info');
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.efetivo)) {
+          state.roster = data.efetivo;
+          saveRoster();
+          renderAll();
+          showToast(`${data.efetivo.length} policial(is) carregado(s) do Drive!`, 'success');
+        } else {
+          showToast('Resposta inesperada da planilha.', 'error');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Erro ao conectar com o Google Drive. Verifique a URL e a permissão "Qualquer pessoa".', 'error');
+      }
+    }
+
+    async function syncSaveToDrive() {
+      const url = localStorage.getItem(STORAGE_KEYS.DRIVE_URL) || '';
+      if (!url) {
+        showToast('Cole primeiro a URL do Apps Script (/exec).', 'warning');
+        return;
+      }
+      showToast('Salvando dados no Google Drive...', 'info');
+      try {
+        // 1. Salva a lista do efetivo
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'saveRoster',
+            roster: state.roster
+          })
+        });
+
+        // 2. Salva os registros da chamada atual (se houver marcações)
+        const records = [];
+        state.roster.forEach(pm => {
+          const rec = state.attendance[pm.id];
+          if (!rec) return;
+          records.push({
+            data: formatDateBR(state.config.data),
+            evento: state.config.evento || 'Expediente',
+            inicio: state.config.inicio,
+            fim: state.config.fim,
+            responsavel: state.config.responsavel || 'Não informado',
+            matricula: pm.matricula,
+            graduacao: pm.graduacao,
+            nome: pm.nome,
+            naipe: pm.naipe || '',
+            status: rec.status === 'presente'
+              ? (rec.lateMinutes > 0 ? 'Atrasado' : 'No Horário')
+              : (rec.status === 'dispensado' ? 'Ausência Justificada' : 'Falta Injustificada'),
+            arrivalTime: rec.arrivalTime || '',
+            lateMinutes: rec.lateMinutes || 0,
+            motivo: formatReasonDisplay(rec)
+          });
+        });
+
+        if (records.length > 0) {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'saveAttendance',
+              records: records
+            })
+          });
+        }
+
+        showToast('Dados enviados para a planilha no Google Drive!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Erro ao enviar dados para o Drive.', 'error');
+      }
+    }
 
     function getTodayISODate() {
       const now = new Date();
@@ -630,114 +765,128 @@
     }
 
     function saveRoster() {
-      localStorage.setItem(STORAGE_KEYS.ROSTER, JSON.stringify(state.roster));
+      try {
+        localStorage.setItem(STORAGE_KEYS.ROSTER, JSON.stringify(state.roster));
+      } catch (e) {
+        console.error('Erro ao salvar efetivo no navegador:', e);
+        showToast('Atenção: não foi possível salvar no navegador (verifique se não está em aba anônima).', 'error');
+      }
     }
 
     function saveInstruments() {
-      localStorage.setItem(STORAGE_KEYS.INSTRUMENTS, JSON.stringify(state.instruments));
+      try {
+        localStorage.setItem(STORAGE_KEYS.INSTRUMENTS, JSON.stringify(state.instruments));
+      } catch (e) {
+        console.error('Erro ao salvar instrumentos:', e);
+      }
     }
 
     function saveAttendance() {
-      localStorage.setItem(STORAGE_KEYS.ATTENDANCE, JSON.stringify(state.attendance));
-    }
-
-    function bindConfigInputs() {
-      document.getElementById('cfg-responsavel').value = state.config.responsavel || '';
-      document.getElementById('cfg-evento').value = state.config.evento || '';
-      document.getElementById('cfg-data').value = state.config.data || getTodayISODate();
-      document.getElementById('cfg-inicio').value = state.config.inicio || '07:30';
-      document.getElementById('cfg-fim').value = state.config.fim || '13:30';
-      document.getElementById('cfg-tolerancia').value = state.config.tolerancia ?? 0;
-      updateExpedienteSummary();
-    }
-
-    function saveExpedienteConfig() {
-      state.config.responsavel = document.getElementById('cfg-responsavel').value.trim();
-      state.config.evento = document.getElementById('cfg-evento').value.trim();
-      state.config.data = document.getElementById('cfg-data').value;
-      state.config.inicio = document.getElementById('cfg-inicio').value || '07:30';
-      state.config.fim = document.getElementById('cfg-fim').value || '13:30';
-      state.config.tolerancia = parseInt(document.getElementById('cfg-tolerancia').value, 10) || 0;
-
-      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(state.config));
-
-      // Recalcular atrasos de quem já chegou caso o horário de início ou tolerância tenha mudado
-      Object.keys(state.attendance).forEach(pmId => {
-        const record = state.attendance[pmId];
-        if (record && record.status === 'presente' && record.arrivalTime) {
-          record.lateMinutes = calculateLateMinutes(record.arrivalTime, state.config.inicio, state.config.tolerancia);
-          if (record.lateMinutes === 0) {
-            record.reason = '';
-            record.note = '';
-          }
-        }
-      });
-      saveAttendance();
-      updateExpedienteSummary();
-      renderChamadaList();
-      updateReportPreview();
-    }
-
-    function updateExpedienteSummary() {
-      const resp = state.config.responsavel || 'Não informado';
-      const tolText = state.config.tolerancia > 0 ? ` (+${state.config.tolerancia}m tol)` : '';
-      document.getElementById('expediente-summary-text').textContent =
-        `Início: ${state.config.inicio}${tolText} • Fim: ${state.config.fim} • Resp: ${resp}`;
+      try {
+        localStorage.setItem(STORAGE_KEYS.ATTENDANCE, JSON.stringify(state.attendance));
+      } catch (e) {
+        console.error('Erro ao salvar chamada:', e);
+        showToast('Atenção: não foi possível salvar a chamada neste navegador.', 'error');
+      }
     }
 
     // =========================================================================
-    // 4. RELÓGIO EM TEMPO REAL & SINCRONIZAÇÃO
+    // 4. RELÓGIO EM TEMPO REAL, SINCRONIZAÇÃO E CONFIGURAÇÕES DO EXPEDIENTE
     // =========================================================================
     function getCurrentDeviceTime() {
-      return new Date(Date.now() + state.timeOffsetMs);
+      return new Date(Date.now() + (state.timeOffsetMs || 0));
     }
 
-    function formatTimeHHMMSS(dateObj) {
-      const h = String(dateObj.getHours()).padStart(2, '0');
-      const m = String(dateObj.getMinutes()).padStart(2, '0');
-      const s = String(dateObj.getSeconds()).padStart(2, '0');
+    function formatTimeHHMMSS(date) {
+      const h = String(date.getHours()).padStart(2, '0');
+      const m = String(date.getMinutes()).padStart(2, '0');
+      const s = String(date.getSeconds()).padStart(2, '0');
       return `${h}:${m}:${s}`;
     }
 
     function formatDateBR(isoDate) {
-      if (!isoDate) return '';
+      if (!isoDate || !isoDate.includes('-')) return isoDate || '';
       const [y, m, d] = isoDate.split('-');
       return `${d}/${m}/${y}`;
     }
 
+    function updateClockUI() {
+      const now = getCurrentDeviceTime();
+      const clockEl = document.getElementById('live-clock');
+      const dateEl = document.getElementById('live-date');
+      if (clockEl) clockEl.textContent = formatTimeHHMMSS(now);
+      if (dateEl) {
+        const d = String(now.getDate()).padStart(2, '0');
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const y = now.getFullYear();
+        dateEl.textContent = `${d}/${m}/${y}`;
+      }
+    }
+
     function startLiveClock() {
-      const update = () => {
-        const now = getCurrentDeviceTime();
-        document.getElementById('live-clock').textContent = formatTimeHHMMSS(now);
-        document.getElementById('live-date').textContent = now.toLocaleDateString('pt-BR', {
-          weekday: 'short',
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric'
-        });
-      };
-      update();
-      setInterval(update, 1000);
+      updateClockUI();
+      setInterval(updateClockUI, 1000);
     }
 
     async function syncTimeWithInternet() {
       const dot = document.getElementById('clock-status-dot');
-      dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
       try {
-        const t0 = Date.now();
-        const response = await fetch('https://worldtimeapi.org/api/timezone/America/Sao_Paulo', { cache: 'no-store' });
-        if (!response.ok) throw new Error('Falha na API de horário');
-        const data = await response.json();
-        const t1 = Date.now();
-        const serverTime = new Date(data.datetime).getTime() + ((t1 - t0) / 2);
-        state.timeOffsetMs = serverTime - Date.now();
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 live-dot';
-        showToast('Horário sincronizado com a internet (Brasília).', 'success');
-      } catch (err) {
+        const res = await fetch('https://worldtimeapi.org/api/timezone/America/Sao_Paulo');
+        if (!res.ok) throw new Error('Falha na API de horário');
+        const data = await res.json();
+        const serverMs = new Date(data.datetime).getTime();
+        state.timeOffsetMs = serverMs - Date.now();
+        updateClockUI();
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 live-dot';
+        showToast('Relógio sincronizado com a internet (Horário de Brasília).', 'success');
+      } catch (e) {
         state.timeOffsetMs = 0;
-        dot.className = 'w-2 h-2 rounded-full bg-blue-400 live-dot';
+        updateClockUI();
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 live-dot';
         showToast('Usando horário local do dispositivo.', 'info');
       }
+    }
+
+    function bindConfigInputs() {
+      const respEl = document.getElementById('cfg-responsavel');
+      const evEl = document.getElementById('cfg-evento');
+      const dataEl = document.getElementById('cfg-data');
+      const iniEl = document.getElementById('cfg-inicio');
+      const fimEl = document.getElementById('cfg-fim');
+      const tolEl = document.getElementById('cfg-tolerancia');
+
+      if (respEl) respEl.value = state.config.responsavel || '';
+      if (evEl) evEl.value = state.config.evento || '';
+      if (dataEl) dataEl.value = state.config.data || getTodayISODate();
+      if (iniEl) iniEl.value = state.config.inicio || '07:30';
+      if (fimEl) fimEl.value = state.config.fim || '13:30';
+      if (tolEl) tolEl.value = state.config.tolerancia ?? 0;
+
+      updateExpedienteSummary();
+    }
+
+    function saveExpedienteConfig() {
+      state.config.responsavel = (document.getElementById('cfg-responsavel')?.value || '').trim();
+      state.config.evento = (document.getElementById('cfg-evento')?.value || '').trim();
+      state.config.data = document.getElementById('cfg-data')?.value || getTodayISODate();
+      state.config.inicio = document.getElementById('cfg-inicio')?.value || '07:30';
+      state.config.fim = document.getElementById('cfg-fim')?.value || '13:30';
+      state.config.tolerancia = parseInt(document.getElementById('cfg-tolerancia')?.value || '0', 10) || 0;
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(state.config));
+      } catch (e) {
+        console.error('Erro ao salvar configurações:', e);
+      }
+      updateExpedienteSummary();
+      renderAll();
+    }
+
+    function updateExpedienteSummary() {
+      const el = document.getElementById('expediente-summary-text');
+      if (!el) return;
+      const resp = state.config.responsavel || 'Não informado';
+      el.textContent = `Início: ${state.config.inicio} • Fim: ${state.config.fim} • Resp: ${resp}`;
     }
 
     // =========================================================================
