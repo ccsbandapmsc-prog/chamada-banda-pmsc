@@ -1057,6 +1057,8 @@
     }
 
    function confirmAbsent(pmId) {
+
+     showToast('2. Enviando para o Drive: ' + state.config.data, 'info');
       const reason = document.getElementById('modal-absent-reason').value;
       const note = document.getElementById('modal-absent-note').value.trim();
       const isUnjustified = reason === 'Falta Injustificada';
@@ -1077,6 +1079,7 @@
         const pm = state.roster.find(p => p.id === pmId);
         if (pm) {
           const statusTexto = note ? `${reason} (${note})` : reason;
+          showToast('2. Enviando para o Drive: ' + state.config.data, 'info');
           App.Drive.post({
             action: 'saveMatriz',
             data: state.config.data,     // Ex: "2027-01-15"
