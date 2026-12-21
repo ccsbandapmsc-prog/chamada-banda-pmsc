@@ -1084,7 +1084,14 @@
             nome: pm.nome,               // Ex: "Almeida"
             status: statusTexto          // Texto que será gravado na célula
           })
-          .then(res => showToast(res.message || 'Ausência gravada na planilha!', 'success'))
+          .then(res => {
+            if (res && res.ok) {
+              showToast(res.message || 'Ausência gravada na planilha!', 'success');
+            } else {
+              showToast('Erro da planilha: ' + (res && res.error ? res.error : 'resposta inválida'), 'error');
+            }
+          })
+          .catch(err => showToast('Salvo no celular (erro na planilha: ' + err.message + ')', 'error'));
           .catch(err => showToast('Salvo no celular (erro na planilha: ' + err.message + ')', 'error'));
         }
       } else {
