@@ -40,7 +40,6 @@
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
     }
-    /* Custom scrollbar suave */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -73,7 +72,7 @@
 
   <!-- MODAL DE CONFIRMAÇÃO / JUSTIFICATIVA / EDIÇÃO -->
   <div id="custom-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200 animate-fade-in">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200">
       <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
         <h3 id="modal-title" class="font-bold text-base flex items-center gap-2">
           <i class="fa-solid fa-shield-halved text-amber-500"></i>
@@ -445,19 +444,7 @@
 
   <!-- JAVASCRIPT DA APLICAÇÃO (ARQUITETURA MODULAR) -->
   <script>
-    /**
-     * =========================================================================
-     * ARQUITETURA MODULAR - BANDA DE MÚSICA DA PMSC
-     * =========================================================================
-     * Para adicionar uma nova aba ou função no futuro (ex: Agenda, Escalas):
-     * 1. Crie um novo módulo em App.Modules.<NomeDoModulo>
-     * 2. Adicione o botão da aba no <nav> e a <section id="view-<nome>">
-     * 3. Registre os métodos de nuvem em App.Drive (se usar o Google Drive)
-     */
     const App = {
-      // -----------------------------------------------------------------------
-      // MÓDULO: CONFIGURAÇÕES E CONSTANTES
-      // -----------------------------------------------------------------------
       Config: {
         RANK_WEIGHT: {
           'ST PM': 1, 'Subten PM': 1, '1º Sgt PM': 2, '2º Sgt PM': 3,
@@ -494,9 +481,6 @@
         ]
       },
 
-      // -----------------------------------------------------------------------
-      // MÓDULO: ESTADO CENTRAL DA APLICAÇÃO
-      // -----------------------------------------------------------------------
       State: {
         roster: [],
         instruments: [],
@@ -513,9 +497,6 @@
         timeOffsetMs: 0
       },
 
-      // -----------------------------------------------------------------------
-      // MÓDULO: UTILITÁRIOS GERAIS
-      // -----------------------------------------------------------------------
       Utils: {
         getTodayISODate() {
           const now = new Date();
@@ -535,11 +516,11 @@
           ].join(':');
         },
         timeStringToSeconds(timeStr) {
-          const [h = 0, m = 0, s = 0] = timeStr.split(':').map(Number);
+          const [h = 0, m = 0, s = 0] = String(timeStr || '0:0:0').split(':').map(Number);
           return h * 3600 + m * 60 + s;
         },
         escapeHTML(str) {
-          return String(str)
+          return String(str || '')
             .replace(/&/g, '&amp;').replace(/</g, '&lt;')
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         },
@@ -553,9 +534,6 @@
         }
       },
 
-      // -----------------------------------------------------------------------
-      // MÓDULO: ARMAZENAMENTO LOCAL (LOCALSTORAGE)
-      // -----------------------------------------------------------------------
       Storage: {
         loadAll() {
           try {
@@ -609,12 +587,9 @@
         }
       },
 
-      // -----------------------------------------------------------------------
-      // MÓDULO: INTEGRAÇÃO GOOGLE DRIVE / APPS SCRIPT
-      // -----------------------------------------------------------------------
       Drive: {
         getUrl() {
-          return localStorage.getItem(App.Config.STORAGE_KEYS.DRIVE_URL) || '';
+          return (localStorage.getItem(App.Config.STORAGE_KEYS.DRIVE_URL) || '').trim();
         },
         initUI() {
           const savedUrl = this.getUrl();
@@ -681,9 +656,6 @@
         }
       },
 
-      // -----------------------------------------------------------------------
-      // MÓDULO: RELÓGIO EM TEMPO REAL
-      // -----------------------------------------------------------------------
       Clock: {
         now() {
           return new Date(Date.now() + (App.State.timeOffsetMs || 0));
@@ -720,9 +692,6 @@
         }
       },
 
-      // -----------------------------------------------------------------------
-      // MÓDULO: INTERFACE (NAVEGAÇÃO, MODAIS, TOASTS)
-      // -----------------------------------------------------------------------
       UI: {
         switchTab(tabName) {
           ['chamada', 'efetivo', 'relatorio'].forEach(t => {
@@ -774,13 +743,10 @@
             el.style.opacity = '0';
             el.style.transform = 'translateY(-8px)';
             setTimeout(() => el.remove(), 300);
-          }, 3200);
+          }, 3500);
         }
       },
 
-      // -----------------------------------------------------------------------
-      // MÓDULOS DE NEGÓCIO (CHAMADA, EFETIVO, RELATÓRIO)
-      // -----------------------------------------------------------------------
       Modules: {
         Chamada: {
           calculateLateMinutes(arrivalHHMMSS, startHHMM, toleranceMin = 0) {
@@ -852,13 +818,10 @@
       }
     };
 
-    // Atalhos globais para compatibilidade com os eventos HTML (onclick/onchange)
-    const RANK_WEIGHT = App.Config.RANK_WEIGHT;
+    // Atalhos globais para compatibilidade com os eventos HTML
     const STORAGE_KEYS = App.Config.STORAGE_KEYS;
-    const DEFAULT_INSTRUMENTS = App.Config.DEFAULT_INSTRUMENTS;
     const ABSENCE_REASONS = App.Config.ABSENCE_REASONS;
     const LATE_REASONS = App.Config.LATE_REASONS;
-    const DEMO_ROSTER = App.Config.DEMO_ROSTER;
     const state = App.State;
 
     const getTodayISODate = () => App.Utils.getTodayISODate();
@@ -866,16 +829,13 @@
     const formatTimeHHMMSS = (d) => App.Utils.formatTimeHHMMSS(d);
     const escapeHTML = (s) => App.Utils.escapeHTML(s);
     const copyToClipboardFallback = (t) => App.Utils.copyToClipboard(t);
-    const loadFromStorage = () => App.Storage.loadAll();
     const saveRoster = () => App.Storage.saveRoster();
     const saveInstruments = () => App.Storage.saveInstruments();
     const saveAttendance = () => App.Storage.saveAttendance();
-    const initDriveSyncUI = () => App.Drive.initUI();
     const saveDriveUrl = () => App.Drive.saveUrl();
     const syncLoadFromDrive = () => App.Drive.loadAll();
     const syncSaveToDrive = () => App.Drive.saveAll();
     const getCurrentDeviceTime = () => App.Clock.now();
-    const startLiveClock = () => App.Clock.start();
     const syncTimeWithInternet = () => App.Clock.sync();
     const switchTab = (t) => App.UI.switchTab(t);
     const openModal = (t, b, f) => App.UI.openModal(t, b, f);
@@ -924,11 +884,7 @@
       state.config.fim = document.getElementById('cfg-fim')?.value || '13:30';
       state.config.tolerancia = parseInt(document.getElementById('cfg-tolerancia')?.value || '0', 10) || 0;
 
-      try {
-        localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(state.config));
-      } catch (e) {
-        console.error('Erro ao salvar configurações:', e);
-      }
+      App.Storage.saveConfig();
       updateExpedienteSummary();
       renderAll();
     }
@@ -941,16 +897,8 @@
     }
 
     // =========================================================================
-    // 5. LÓGICA DE ATRASO, MOTIVOS E MARCAÇÃO DE PRESENÇA
+    // CHAMADA: CHEGADA, ATRASO E AUSÊNCIA (COM ENVIO AUTOMÁTICO PARA A MATRIZ)
     // =========================================================================
-    function timeStringToSeconds(timeStr) {
-      const parts = timeStr.split(':').map(Number);
-      const h = parts[0] || 0;
-      const m = parts[1] || 0;
-      const s = parts[2] || 0;
-      return h * 3600 + m * 60 + s;
-    }
-
     function registerArrival(pmId) {
       const now = getCurrentDeviceTime();
       const arrivalTime = formatTimeHHMMSS(now);
@@ -971,7 +919,6 @@
       if (pm) {
         if (lateMinutes > 0) {
           showToast(`${pm.graduacao} ${pm.nome} registrado às ${arrivalTime} (ATRASADO +${lateMinutes} min).`, 'warning');
-          // Abre automaticamente o modal leve para informar o motivo do atraso
           openLateReasonModal(pmId);
         } else {
           showToast(`${pm.graduacao} ${pm.nome} registrado às ${arrivalTime} (NO HORÁRIO).`, 'success');
@@ -1056,11 +1003,13 @@
       );
     }
 
-   function confirmAbsent(pmId) {
+    async function confirmAbsent(pmId) {
+      const reasonEl = document.getElementById('modal-absent-reason');
+      const noteEl = document.getElementById('modal-absent-note');
+      if (!reasonEl) return;
 
-     showToast('2. Enviando para o Drive: ' + state.config.data, 'info');
-      const reason = document.getElementById('modal-absent-reason').value;
-      const note = document.getElementById('modal-absent-note').value.trim();
+      const reason = reasonEl.value;
+      const note = (noteEl ? noteEl.value : '').trim();
       const isUnjustified = reason === 'Falta Injustificada';
 
       state.attendance[pmId] = {
@@ -1075,29 +1024,29 @@
       renderAll();
 
       // Envia a ausência automaticamente para a aba "Controle Geral" (Linha do PM x Coluna da Data)
-      if (App.Drive.getUrl()) {
-        const pm = state.roster.find(p => p.id === pmId);
-        if (pm) {
-          const statusTexto = note ? `${reason} (${note})` : reason;
-          showToast('2. Enviando para o Drive: ' + state.config.data, 'info');
-          App.Drive.post({
-            action: 'saveMatriz',
-            data: state.config.data,     // Ex: "2027-01-15"
-            matricula: pm.matricula,     // Ex: "927541-8"
-            nome: pm.nome,               // Ex: "Almeida"
-            status: statusTexto          // Texto que será gravado na célula
-          })
-          .then(res => {
-            if (res && res.ok) {
-              showToast(res.message || 'Ausência gravada na planilha!', 'success');
-            } else {
-              showToast('Erro da planilha: ' + (res && res.error ? res.error : 'resposta inválida'), 'error');
-            }
-          })
-          .catch(err => showToast('Salvo no celular (erro na planilha: ' + err.message + ')', 'error'));
-        }
-      } else {
-        showToast('Ausência registrada localmente.', 'info');
+      const driveUrl = App.Drive.getUrl();
+      if (!driveUrl) {
+        showToast('Ausência salva localmente (configure a URL do Drive na aba Efetivo).', 'warning');
+        return;
+      }
+
+      const pm = state.roster.find(p => p.id === pmId);
+      if (!pm) return;
+
+      const statusTexto = note ? `${reason} (${note})` : reason;
+      showToast('Enviando ausência para a planilha (' + formatDateBR(state.config.data) + ')...', 'info');
+
+      try {
+        const res = await App.Drive.post({
+          action: 'saveMatriz',
+          data: state.config.data,
+          matricula: pm.matricula,
+          nome: pm.nome,
+          status: statusTexto
+        });
+        showToast(res.message || 'Ausência gravada na planilha!', 'success');
+      } catch (err) {
+        showToast('Erro ao gravar na planilha: ' + err.message, 'error');
       }
     }
 
@@ -1191,7 +1140,7 @@
     }
 
     // =========================================================================
-    // 6. INSTRUMENTOS, CADASTRO, MÁSCARA DE MATRÍCULA E GESTÃO DO EFETIVO
+    // INSTRUMENTOS E EFETIVO
     // =========================================================================
     function renderInstrumentOptions(selectedValue = '') {
       const select = document.getElementById('pm-naipe');
@@ -1203,7 +1152,6 @@
         const isSel = currentVal === inst ? 'selected' : '';
         options.push(`<option value="${escapeHTML(inst)}" ${isSel}>${escapeHTML(inst)}</option>`);
       });
-      // Caso o policial tenha um instrumento legado que não está na lista, mantém visível
       if (currentVal && !state.instruments.includes(currentVal)) {
         options.push(`<option value="${escapeHTML(currentVal)}" selected>${escapeHTML(currentVal)}</option>`);
       }
@@ -1301,7 +1249,6 @@
       const nome = document.getElementById('pm-nome').value.trim();
       const naipe = document.getElementById('pm-naipe').value.trim();
 
-      // Validação rigorosa: 6 números + 1 dígito (formato 000000-0)
       if (!/^\d{6}-\d$/.test(matricula)) {
         showToast('A matrícula deve conter exatamente 6 números e 1 dígito (ex: 928451-3).', 'error');
         document.getElementById('pm-matricula').focus();
@@ -1313,7 +1260,6 @@
         return;
       }
 
-      // Verificar matrícula duplicada
       const duplicate = state.roster.find(p => p.matricula === matricula && p.id !== editId);
       if (duplicate) {
         showToast(`Matrícula já cadastrada para ${duplicate.graduacao} ${duplicate.nome}.`, 'error');
@@ -1327,14 +1273,13 @@
           showToast('Dados do policial atualizados!', 'success');
         }
       } else {
-        const newPm = {
+        state.roster.push({
           id: 'pm-' + Date.now(),
           matricula,
           graduacao,
           nome,
           naipe
-        };
-        state.roster.push(newPm);
+        });
         showToast(`${graduacao} ${nome} adicionado à lista!`, 'success');
       }
 
@@ -1418,7 +1363,7 @@
     }
 
     // =========================================================================
-    // 7. RENDERIZAÇÃO DA INTERFACE
+    // RENDERIZAÇÃO
     // =========================================================================
     function updateStats() {
       const total = state.roster.length;
@@ -1436,7 +1381,6 @@
         }
       });
 
-      const presentesTotal = pontual + atrasado;
       document.getElementById('stat-total').textContent = total;
       document.getElementById('stat-pontual').textContent = pontual;
       document.getElementById('stat-atrasado').textContent = atrasado;
@@ -1444,7 +1388,7 @@
 
       document.getElementById('tab-efetivo-count').textContent = total;
       document.getElementById('efetivo-list-count').textContent = total;
-      document.getElementById('footer-presentes').textContent = presentesTotal;
+      document.getElementById('footer-presentes').textContent = pontual + atrasado;
       document.getElementById('footer-total').textContent = total;
     }
 
@@ -1473,7 +1417,6 @@
         if (state.currentFilter === 'no_horario' && (!rec || rec.status !== 'presente' || rec.lateMinutes > 0)) return false;
         if (state.currentFilter === 'atrasado' && (!rec || rec.status !== 'presente' || rec.lateMinutes === 0)) return false;
         if (state.currentFilter === 'falta' && (!rec || (rec.status !== 'falta' && rec.status !== 'dispensado'))) return false;
-        if (state.currentFilter === 'pendente_falta' && (rec && rec.status === 'presente')) return false;
 
         if (query) {
           const text = `${pm.graduacao} ${pm.nome} ${pm.matricula} ${pm.naipe || ''}`.toLowerCase();
@@ -1648,7 +1591,7 @@
     }
 
     // =========================================================================
-    // 8. RELATÓRIOS, COMPARTILHAMENTO (WHATSAPP / CSV / JSON)
+    // RELATÓRIOS, WHATSAPP, CSV E JSON
     // =========================================================================
     function generateFormattedReport() {
       const sorted = getSortedRoster('antiguidade');
@@ -1699,28 +1642,19 @@
       ];
 
       if (presentes.length > 0) {
-        lines.push(`✅ *PRESENTES NO HORÁRIO (${presentes.length}):*`);
-        lines.push(...presentes, ``);
+        lines.push(`✅ *PRESENTES NO HORÁRIO (${presentes.length}):*`, ...presentes, ``);
       }
-
       if (atrasados.length > 0) {
-        lines.push(`⚠️ *CHEGADA COM ATRASO (${atrasados.length}):*`);
-        lines.push(...atrasados, ``);
+        lines.push(`⚠️ *CHEGADA COM ATRASO (${atrasados.length}):*`, ...atrasados, ``);
       }
-
       if (faltas.length > 0) {
-        lines.push(`❌ *FALTAS INJUSTIFICADAS (${faltas.length}):*`);
-        lines.push(...faltas, ``);
+        lines.push(`❌ *FALTAS INJUSTIFICADAS (${faltas.length}):*`, ...faltas, ``);
       }
-
       if (dispensados.length > 0) {
-        lines.push(`📋 *AUSÊNCIAS JUSTIFICADAS / DISPENSAS (${dispensados.length}):*`);
-        lines.push(...dispensados, ``);
+        lines.push(`📋 *AUSÊNCIAS JUSTIFICADAS / DISPENSAS (${dispensados.length}):*`, ...dispensados, ``);
       }
-
       if (pendentes.length > 0) {
-        lines.push(`⏳ *SEM REGISTRO / AGUARDANDO (${pendentes.length}):*`);
-        lines.push(...pendentes, ``);
+        lines.push(`⏳ *SEM REGISTRO / AGUARDANDO (${pendentes.length}):*`, ...pendentes, ``);
       }
 
       lines.push(`_Gerado às ${formatTimeHHMMSS(getCurrentDeviceTime())}_`);
@@ -1729,9 +1663,7 @@
 
     function updateReportPreview() {
       const textarea = document.getElementById('report-preview');
-      if (textarea) {
-        textarea.value = generateFormattedReport();
-      }
+      if (textarea) textarea.value = generateFormattedReport();
     }
 
     async function shareWhatsAppReport() {
@@ -1739,8 +1671,6 @@
         showToast('Dica: Preencha o nome do Responsável pela Chamada antes de enviar.', 'warning');
       }
       const text = generateFormattedReport();
-
-      // Usa Web Share API nativa no celular se disponível
       if (navigator.share) {
         try {
           await navigator.share({
@@ -1752,16 +1682,12 @@
           if (err.name === 'AbortError') return;
         }
       }
-
-      // Fallback: Copia e abre WhatsApp
       copyToClipboardFallback(text);
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-      window.open(waUrl, '_blank');
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
 
     function copyReportText() {
-      const text = generateFormattedReport();
-      copyToClipboardFallback(text);
+      copyToClipboardFallback(generateFormattedReport());
       showToast('Relatório copiado para a área de transferência!', 'success');
     }
 
@@ -1818,7 +1744,6 @@
       showToast('Planilha CSV gerada com sucesso!', 'success');
     }
 
-    // Exportar/Importar lista de policiais (JSON) para compartilhar entre encarregados
     async function exportRosterJSON() {
       const payload = JSON.stringify(state.roster, null, 2);
       if (navigator.share) {
@@ -1883,9 +1808,6 @@
       }
     }
 
-    // =========================================================================
-    // 9. NAVEGAÇÃO, MODAIS E TOASTS
-    // =========================================================================
     function toggleExpedienteCard() {
       const body = document.getElementById('expediente-form-body');
       const chevron = document.getElementById('expediente-chevron');
