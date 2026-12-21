@@ -1147,7 +1147,7 @@
       if (!select) return;
 
       const currentVal = selectedValue || select.value;
-      const options = ['<option value="">-- Selecione o instrumento --</option>'];
+      const options = ['<option value="">-- Selecione o instrumento/função --</option>'];
       state.instruments.forEach(inst => {
         const isSel = currentVal === inst ? 'selected' : '';
         options.push(`<option value="${escapeHTML(inst)}" ${isSel}>${escapeHTML(inst)}</option>`);
