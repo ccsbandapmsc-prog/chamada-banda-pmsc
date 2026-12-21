@@ -1056,7 +1056,7 @@
       );
     }
 
-    function confirmAbsent(pmId) {
+   function confirmAbsent(pmId) {
       const reason = document.getElementById('modal-absent-reason').value;
       const note = document.getElementById('modal-absent-note').value.trim();
       const isUnjustified = reason === 'Falta Injustificada';
@@ -1071,7 +1071,25 @@
       saveAttendance();
       closeModal();
       renderAll();
-      showToast('Ausência registrada com sucesso.', 'info');
+
+      // Envia a ausência automaticamente para a aba "Controle Geral" (Linha do PM x Coluna da Data)
+      if (App.Drive.getUrl()) {
+        const pm = state.roster.find(p => p.id === pmId);
+        if (pm) {
+          const statusTexto = note ? `${reason} (${note})` : reason;
+          App.Drive.post({
+            action: 'saveMatriz',
+            data: state.config.data,     // Ex: "2027-01-15"
+            matricula: pm.matricula,     // Ex: "927541-8"
+            nome: pm.nome,               // Ex: "Almeida"
+            status: statusTexto          // Texto que será gravado na célula
+          })
+          .then(res => showToast(res.message || 'Ausência gravada na planilha!', 'success'))
+          .catch(err => showToast('Salvo no celular (erro na planilha: ' + err.message + ')', 'error'));
+        }
+      } else {
+        showToast('Ausência registrada localmente.', 'info');
+      }
     }
 
     function openEditTimeModal(pmId) {
